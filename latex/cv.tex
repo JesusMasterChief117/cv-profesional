@@ -1,0 +1,141 @@
+%-------------------------
+% Elon Musk Standard 1-Page CV (ATS-Optimized LaTeX)
+% Principles: 1 page max, first-principles problem solving, quantified impact, zero fluff.
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0pt}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Custom commands for clean structure
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+    {\Huge \scshape \textbf{YOUR FULL NAME}} \\ \vspace{3pt}
+    \small City, Country $|$
+    \href{mailto:you@example.com}{\underline{you@example.com}} $|$
+    \href{https://linkedin.com/in/yourprofile}{\underline{linkedin.com/in/yourprofile}} $|$
+    \href{https://github.com/yourusername}{\underline{github.com/yourusername}} $|$
+    +1 (000) 000-0000
+\end{center}
+\vspace{-10pt}
+
+%---------- SUMMARY (Optional 2-line high-signal pitch) ----------
+\section{Core Thesis}
+\small{Systems-minded engineer and builder focused on first-principles problem solving. Proven track record of taking high-complexity products from 0-to-1, eliminating bottlenecks, and shipping measurable impact under tight constraints.}
+\vspace{-4pt}
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+  \begin{itemize}[leftmargin=0.12in, label={}]
+
+    \resumeSubheading
+      {Senior Systems / Software Engineer}{Month Year -- Present}
+      {Company Name}{City, Country}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Re-architected core data ingestion pipeline from scratch, cutting p99 latency by \textbf{68\%} (420ms to 135ms) and saving \textbf{\$180K/year} in cloud compute.}
+        \resumeItem{Led end-to-end launch of real-time telemetry platform processing \textbf{50K+ events/sec} with 99.99\% uptime across 3 regions.}
+        \resumeItem{Eliminated 14 hours/week of manual deployment overhead by building an automated CI/CD and canary rollback system.}
+      \end{itemize}
+
+    \resumeSubheading
+      {Software Engineer}{Month Year -- Month Year}
+      {Previous Company}{City, Country}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Built and shipped payment reconciliation engine handling \textbf{\$12M+ monthly volume}, reducing settlement discrepancies to \textbf{0.002\%}.}
+        \resumeItem{Identified and resolved critical memory leak in production workers, increasing container density by \textbf{3x} without hardware upgrades.}
+        \resumeItem{Owned customer-facing API v2 migration for 120+ enterprise clients with zero breaking-change downtime.}
+      \end{itemize}
+
+    \resumeSubheading
+      {Engineering Intern / Founding Builder}{Month Year -- Month Year}
+      {Early-Stage Startup or Lab}{City, Country}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Designed and deployed MVP backend and simulation tooling in 6 weeks, enabling the team to close \textbf{\$500K} in seed funding.}
+        \resumeItem{Automated hardware-in-the-loop test suite, cutting regression verification time from 4 hours to \textbf{18 minutes}.}
+      \end{itemize}
+
+  \end{itemize}
+\vspace{-8pt}
+
+%---------- HIGH-IMPACT PROJECTS ----------
+\section{Evidence of Exceptional Ability (Projects)}
+  \begin{itemize}[leftmargin=0.12in, label={}]
+
+    \resumeProjectHeading
+      {\textbf{Project Alpha} $|$ \emph{Rust, WebAssembly, Distributed Systems}}{\href{https://github.com/yourusername/project-alpha}{\underline{github.com/yourusername/project-alpha}}}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Built a zero-dependency log compression engine achieving \textbf{4.2x} better throughput than baseline gzip on structured telemetry; \textbf{1.2K+ GitHub stars}.}
+      \end{itemize}
+
+    \resumeProjectHeading
+      {\textbf{Autonomous Telemetry Dashboard} $|$ \emph{TypeScript, Python, Time-Series DB}}{\href{https://github.com/yourusername/telemetry}{\underline{github.com/yourusername/telemetry}}}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Created a 60fps real-time anomaly detector processing 100K data points/sec in-browser using WebWorkers and Canvas.}
+      \end{itemize}
+
+  \end{itemize}
+\vspace{-8pt}
+
+%---------- EDUCATION ----------
+\section{Education}
+  \begin{itemize}[leftmargin=0.12in, label={}]
+    \resumeSubheading
+      {University Name}{Graduation Year}
+      {B.S. in Computer Science / Engineering (GPA: 3.9/4.0 or Honors)}{City, Country}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{\textbf{Relevant Focus:} Distributed Systems, Operating Systems, Linear Algebra, Embedded Control.}
+      \end{itemize}
+  \end{itemize}
+\vspace{-8pt}
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Stack}
+  \begin{itemize}[leftmargin=0.12in, label={}]
+    \small{\item{
+      \textbf{Languages:} Python, TypeScript/JavaScript, Rust, C++, SQL, Bash \\
+      \textbf{Systems \& Cloud:} Linux, Docker, Kubernetes, AWS/GCP, PostgreSQL, Redis, Kafka, Terraform \\
+      \textbf{Engineering:} Distributed Systems, High-Throughput APIs, CI/CD, Performance Profiling, First-Principles Debugging
+    }}
+  \end{itemize}
+
+\end{document}

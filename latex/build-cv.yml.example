@@ -1,0 +1,31 @@
+name: Build CV PDF & Deploy Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX CV to PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: latex/cv.tex
+          working_directory: .
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Upload compiled CV PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: latex/cv.pdf
